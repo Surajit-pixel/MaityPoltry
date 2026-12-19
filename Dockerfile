@@ -3,12 +3,11 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 # Restore dependencies first for better layer caching
-COPY MaityPoltry/MaityPoltry.csproj MaityPoltry/
-RUN dotnet restore MaityPoltry/MaityPoltry.csproj
+COPY MaityPoltry.csproj ./
+RUN dotnet restore MaityPoltry.csproj
 
-# Copy project source and publish
-COPY MaityPoltry/ MaityPoltry/
-WORKDIR /src/MaityPoltry
+# Copy source and publish
+COPY . ./
 RUN dotnet publish MaityPoltry.csproj -c Release -o /app/publish /p:UseAppHost=false
 
 # Runtime stage
