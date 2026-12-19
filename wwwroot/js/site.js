@@ -125,10 +125,14 @@
     }
   }
 
-  // Animated Stat Counters (counts smoothly every time scrolled into view)
+  // Animated Stat Counters (visibly counts up smoothly every time scrolled into view)
   const counters = [...document.querySelectorAll('[data-count]')];
   if (counters.length) {
     const rafMap = new WeakMap();
+
+    const formatCount = function (val, el) {
+      return el.dataset.format === 'indian' ? val.toLocaleString('en-IN') : String(val);
+    };
 
     const resetCounter = function (el) {
       const existingRaf = rafMap.get(el);
@@ -138,7 +142,7 @@
       }
       const suffix = el.dataset.suffix || '';
       el.dataset.counted = 'false';
-      el.textContent = '0' + suffix;
+      el.textContent = formatCount(0, el) + suffix;
     };
 
     const animateCounter = function (el) {
@@ -147,18 +151,18 @@
 
       const target = parseInt(el.dataset.count || '0', 10);
       const suffix = el.dataset.suffix || '';
-      const duration = 1600;
+      const duration = 2200;
       const start = performance.now();
 
       function tick(now) {
         const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
+        const eased = 1 - Math.pow(1 - progress, 2);
         const val = Math.round(eased * target);
-        el.textContent = val + suffix;
+        el.textContent = formatCount(val, el) + suffix;
         if (progress < 1) {
           rafMap.set(el, requestAnimationFrame(tick));
         } else {
-          el.textContent = target + suffix;
+          el.textContent = formatCount(target, el) + suffix;
           rafMap.delete(el);
         }
       }
@@ -170,20 +174,24 @@
       const counterObserver = new IntersectionObserver(
         function (entries) {
           entries.forEach(function (entry) {
-            if (entry.intersectionRatio >= 0.25) {
+            if (entry.isIntersecting) {
               animateCounter(entry.target);
-            } else if (entry.intersectionRatio === 0) {
+            } else {
               resetCounter(entry.target);
             }
           });
         },
-        { threshold: [0, 0.25] }
+        { threshold: 0.05 }
       );
       counters.forEach(function (c) {
         counterObserver.observe(c);
       });
     } else {
-      counters.forEach(animateCounter);
+      counters.forEach(function (c) {
+        const target = parseInt(c.dataset.count || '0', 10);
+        const suffix = c.dataset.suffix || '';
+        c.textContent = formatCount(target, c) + suffix;
+      });
     }
   }
 
