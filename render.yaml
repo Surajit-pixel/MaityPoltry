@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: maity-group-website
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
