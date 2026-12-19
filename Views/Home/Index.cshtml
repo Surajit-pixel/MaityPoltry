@@ -1,0 +1,454 @@
+﻿@{
+    ViewData["Title"] = "";
+    ViewData["ActivePage"] = "home";
+}
+
+<section class="page" id="home">
+    <!-- 1. Hero Banner Carousel (Horizontal Sliding Banner + Fixed Welcome Overlay) -->
+    <div class="hero-slider" data-hero-slider>
+        <div class="hero-track" data-hero-track>
+            <div class="hero-slide">
+                <div class="hero-slide-bg" style="background-image: url('@Url.Content("~/images/hero-bg.png")');"></div>
+            </div>
+            <div class="hero-slide">
+                <div class="hero-slide-bg" style="background-image: url('@Url.Content("~/images/eggs-quality.jpg")');"></div>
+            </div>
+            <div class="hero-slide">
+                <div class="hero-slide-bg" style="background-image: url('@Url.Content("~/images/slide-4.png")');"></div>
+            </div>
+            <div class="hero-slide">
+                <div class="hero-slide-bg" style="background-image: url('https://images.unsplash.com/photo-1518569656558-1f25e69d93d7?auto=format&fit=crop&w=1600&q=85');"></div>
+            </div>
+            <div class="hero-slide">
+                <div class="hero-slide-bg" style="background-image: url('https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=1600&q=85');"></div>
+            </div>
+        </div>
+
+        <div class="hero-overlay">
+            <div class="hero-inner">
+                <span class="hero-welcome">Welcome to</span>
+                <h1>Maity Group of Companies</h1>
+            </div>
+        </div>
+
+        <button type="button" class="hero-arrow prev" data-hero-prev aria-label="Previous slide">&#8249;</button>
+        <button type="button" class="hero-arrow next" data-hero-next aria-label="Next slide">&#8250;</button>
+
+        <div class="hero-dots" role="group" aria-label="Slide controls">
+            <button type="button" class="hero-dot active" aria-label="Slide 1" aria-pressed="true"></button>
+            <button type="button" class="hero-dot" aria-label="Slide 2" aria-pressed="false"></button>
+            <button type="button" class="hero-dot" aria-label="Slide 3" aria-pressed="false"></button>
+            <button type="button" class="hero-dot" aria-label="Slide 4" aria-pressed="false"></button>
+            <button type="button" class="hero-dot" aria-label="Slide 5" aria-pressed="false"></button>
+        </div>
+    </div>
+
+    <!-- 2. Business Verticals Strip (5 Cards) -->
+    <div class="verticals-wrap">
+        <div class="verticals-grid">
+            <a class="vertical-card" data-reveal="fade-up" data-delay="0" asp-controller="Products" asp-action="Egg" style="background-image: url('@Url.Content("~/images/eggs-quality.jpg")');">
+                <svg class="vertical-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M24 8c-7 0-12 11-12 20a12 12 0 0 0 24 0c0-9-5-20-12-20z" />
+                    <path d="M19 25c0 4 2 7 5 7" />
+                </svg>
+                <h3>Poultry &amp; Eggs</h3>
+                <span class="vertical-more">View More</span>
+            </a>
+
+            <a class="vertical-card" data-reveal="fade-up" data-delay="75" asp-controller="Products" asp-action="AnimalFeed" style="background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=80');">
+                <svg class="vertical-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 38h20l-2-22H16l-2 22z" />
+                    <path d="M19 16c0-4 2-7 5-7s5 3 5 7" />
+                    <circle cx="24" cy="27" r="4" />
+                </svg>
+                <h3>Animal Feed</h3>
+                <span class="vertical-more">View More</span>
+            </a>
+
+            <a class="vertical-card" data-reveal="fade-up" data-delay="150" asp-controller="Products" asp-action="BioFertilizer" style="background-image: url('https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=700&q=80');">
+                <svg class="vertical-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M24 38V20" />
+                    <path d="M24 26c-7 0-12-5-12-12 7 0 12 5 12 12z" />
+                    <path d="M24 22c7 0 12-5 12-12-7 0-12 5-12 12z" />
+                    <path d="M14 38h20" />
+                </svg>
+                <h3>Bio Fertilizer</h3>
+                <span class="vertical-more">View More</span>
+            </a>
+
+            <a class="vertical-card" data-reveal="fade-up" data-delay="225" asp-controller="Products" asp-action="Packaging" style="background-image: url('https://images.unsplash.com/photo-1518569656558-1f25e69d93d7?auto=format&fit=crop&w=800&q=80');">
+                <svg class="vertical-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 18l14-8 14 8v16l-14 8-14-8V18z" />
+                    <path d="M10 18l14 8 14-8" />
+                    <path d="M24 26v16" />
+                </svg>
+                <h3>Packaging</h3>
+                <span class="vertical-more">View More</span>
+            </a>
+
+            <a class="vertical-card" data-reveal="fade-up" data-delay="300" asp-controller="Products" asp-action="Goatery" style="background-image: url('https://images.unsplash.com/photo-1524024973431-2ad916746881?auto=format&fit=crop&w=700&q=80');">
+                <svg class="vertical-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="24" cy="24" r="14" />
+                    <path d="M17 24c2-4 5-6 7-6s5 2 7 6" />
+                    <path d="M19 30h10" />
+                </svg>
+                <h3>Goatery</h3>
+                <span class="vertical-more">View More</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- 3. Our Group at a Glance (L-Shaped Frame + Group Banner Card) -->
+    <div class="glance-section" data-glance-reveal>
+        <div class="glance-grid">
+            <div class="glance-frame">
+                <div class="glance-card">
+                    <img class="glance-logo-full" src="~/images/maity-group-glance.jpg" asp-append-version="true" alt="Maity Group at a Glance — Poultries, Animal Nutrition, Food &amp; Packaging, Sustainable Agriculture, Consumer Brands, Integrated Vision" />
+                </div>
+            </div>
+            <div class="glance-content">
+                <span class="kicker glance-stagger">Welcome to Maity Group of Companies</span>
+                <h2 class="section-title glance-stagger">Our Group at a Glance</h2>
+                <p class="glance-lead glance-stagger">Building an integrated ecosystem across poultry farming, animal nutrition, packaging, and sustainable agriculture.</p>
+                <p class="lead glance-stagger">From farm-level poultry operations and stage-based nutrition to protective egg packaging and Subriddhi bio-fertilizer, Maity Group of Companies works across connected stages of the food and farming value chain.</p>
+                <p class="lead glance-stagger">We believe long-term progress comes from practical innovation, dependable operations, and lasting relationships with farmers, retail partners, and everyday households.</p>
+                <div class="glance-actions glance-stagger">
+                    <a class="btn btn-primary" asp-controller="About" asp-action="Glance">View More &rarr;</a>
+                    <a class="btn btn-soft-outline" asp-controller="About" asp-action="Leadership">Our Leadership &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Impact & Counting Band (Employees, Brands, Retail Partners & Companies) -->
+    <div class="stats-band">
+        <div class="stats-inner">
+            <div class="stats-head" data-reveal="fade-up">
+                <span class="kicker">Growing Since 1995</span>
+                <h2 class="section-title">Maity Group in Numbers</h2>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card" data-reveal="fade-up" data-delay="0">
+                    <div class="stat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                    </div>
+                    <!-- Update data-count below with exact employee count -->
+                    <div class="stat-number" data-count="500" data-suffix="+">0+</div>
+                    <h3 class="stat-label">Employees</h3>
+                    <p class="stat-sub">Dedicated workforce across operations</p>
+                </div>
+
+                <div class="stat-card" data-reveal="fade-up" data-delay="100">
+                    <div class="stat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z" />
+                            <line x1="7" y1="7" x2="7.01" y2="7" />
+                        </svg>
+                    </div>
+                    <!-- Update data-count below with exact brand count -->
+                    <div class="stat-number" data-count="3" data-suffix="+">0+</div>
+                    <h3 class="stat-label">Brands</h3>
+                    <p class="stat-sub">Maity Egg, Subriddhi &amp; Maity Feed</p>
+                </div>
+
+                <div class="stat-card" data-reveal="fade-up" data-delay="200">
+                    <div class="stat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l1.5-5h15L21 9" />
+                            <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" />
+                            <path d="M5 12v8h14v-8" />
+                        </svg>
+                    </div>
+                    <div class="stat-number" data-count="4" data-suffix="+">0+</div>
+                    <h3 class="stat-label">Retail Partners</h3>
+                    <p class="stat-sub">Reliance, Spencer's, More &amp; Spinach</p>
+                </div>
+
+                <div class="stat-card" data-reveal="fade-up" data-delay="300">
+                    <div class="stat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="3" width="16" height="18" rx="2" />
+                            <path d="M9 22v-4h6v4" />
+                            <path d="M8 7h.01M12 7h.01M16 7h.01M8 11h.01M12 11h.01M16 11h.01" />
+                        </svg>
+                    </div>
+                    <div class="stat-number" data-count="3" data-suffix="">0</div>
+                    <h3 class="stat-label">Group Companies</h3>
+                    <p class="stat-sub">Integrated poultry &amp; agro ecosystem</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Top Range Products -->
+    <div class="top-range-section">
+        <div class="top-range-inner">
+            <div class="centered-head" data-reveal="fade-up">
+                <h2 class="section-title">Top Range Products</h2>
+            </div>
+            <div class="top-range-grid">
+                <a class="range-card" data-reveal="fade-up" data-delay="0" asp-controller="Products" asp-action="Egg">
+                    <div class="range-card-imgwrap">
+                        <img src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=900&q=85" alt="Fresh white and brown eggs" />
+                    </div>
+                    <div class="range-card-body">
+                        <div>
+                            <h3>Egg</h3>
+                            <p>Table eggs, value-added options, quail, and brown eggs.</p>
+                        </div>
+                        <span class="range-link">View More &rarr;</span>
+                    </div>
+                </a>
+
+                <a class="range-card" data-reveal="fade-up" data-delay="75" asp-controller="Products" asp-action="AnimalFeed">
+                    <div class="range-card-imgwrap">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85" alt="Balanced poultry feed and agriculture" />
+                    </div>
+                    <div class="range-card-body">
+                        <div>
+                            <h3>Animal Feed</h3>
+                            <p>Early Chick Starter, Growerplus, Developer &amp; Pre-Lay Advance.</p>
+                        </div>
+                        <span class="range-link">View More &rarr;</span>
+                    </div>
+                </a>
+
+                <a class="range-card" data-reveal="fade-up" data-delay="150" asp-controller="Products" asp-action="BioFertilizer">
+                    <div class="range-card-imgwrap">
+                        <img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=900&q=85" alt="Green plants nourished by bio-fertilizer" />
+                    </div>
+                    <div class="range-card-body">
+                        <div>
+                            <h3>Bio Fertilizer</h3>
+                            <p>Bio-based soil nutrition supporting productive crops under Subriddhi.</p>
+                        </div>
+                        <span class="range-link">View More &rarr;</span>
+                    </div>
+                </a>
+
+                <a class="range-card" data-reveal="fade-up" data-delay="225" asp-controller="Products" asp-action="Packaging">
+                    <div class="range-card-imgwrap">
+                        <img src="https://images.unsplash.com/photo-1518569656558-1f25e69d93d7?auto=format&fit=crop&w=900&q=85" alt="Protective egg trays and cartons" />
+                    </div>
+                    <div class="range-card-body">
+                        <div>
+                            <h3>Packaging</h3>
+                            <p>Egg trays, cartons, and safe handling packaging solutions.</p>
+                        </div>
+                        <span class="range-link">View More &rarr;</span>
+                    </div>
+                </a>
+
+                <a class="range-card" data-reveal="fade-up" data-delay="300" asp-controller="Products" asp-action="Goatery">
+                    <div class="range-card-imgwrap">
+                        <img src="https://images.unsplash.com/photo-1524024973431-2ad916746881?auto=format&fit=crop&w=900&q=85" alt="Goat rearing initiative" />
+                    </div>
+                    <div class="range-card-body">
+                        <div>
+                            <h3>Goatery</h3>
+                            <p>Allied goat-rearing and sustainable rural farming initiative.</p>
+                        </div>
+                        <span class="range-link">View More &rarr;</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Our Gallery (Tabbed Filter + Lightbox) -->
+    <div class="gallery-section">
+        <div class="centered-head" data-reveal="fade-up">
+            <h2 class="section-title">Our Gallery</h2>
+        </div>
+
+        <div class="gallery-tabs" data-reveal="fade-up" data-delay="80" role="tablist" aria-label="Gallery categories">
+            <button type="button" class="gallery-tab active" data-gallery-filter="all">All</button>
+            <button type="button" class="gallery-tab" data-gallery-filter="poultry">Poultry &amp; Eggs</button>
+            <button type="button" class="gallery-tab" data-gallery-filter="agro">Feed &amp; Agro</button>
+            <button type="button" class="gallery-tab" data-gallery-filter="packaging">Packaging &amp; Brands</button>
+        </div>
+
+        <div class="gallery-grid">
+            <button type="button" class="gallery-item" data-reveal="zoom-in" data-delay="0" data-gallery-category="poultry">
+                <img src="~/images/eggs-quality.jpg" alt="Quality-checked eggs and golden yolk" />
+                <span class="gallery-zoom-badge" aria-hidden="true">+</span>
+                <span class="gallery-caption">Egg Quality &amp; Nutrition Inspection</span>
+            </button>
+            <button type="button" class="gallery-item" data-reveal="zoom-in" data-delay="75" data-gallery-category="poultry">
+                <img src="~/images/slide-4.png" alt="Fresh golden egg yolk" />
+                <span class="gallery-zoom-badge" aria-hidden="true">+</span>
+                <span class="gallery-caption">Farm-Fresh Yolk &amp; Everyday Purity</span>
+            </button>
+            <button type="button" class="gallery-item" data-reveal="zoom-in" data-delay="150" data-gallery-category="poultry agro">
+                <img src="~/images/hero-bg.png" alt="Maity Poultries Pvt. Ltd. poultry and agricultural operations" />
+                <span class="gallery-zoom-badge" aria-hidden="true">+</span>
+                <span class="gallery-caption">Integrated Poultry &amp; Farm Operations</span>
+            </button>
+            <button type="button" class="gallery-item" data-reveal="zoom-in" data-delay="0" data-gallery-category="agro">
+                <img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=900&q=85" alt="Healthy soil and crops supported by Subriddhi" />
+                <span class="gallery-zoom-badge" aria-hidden="true">+</span>
+                <span class="gallery-caption">Subriddhi Bio-Fertilizer &amp; Soil Health</span>
+            </button>
+            <button type="button" class="gallery-item" data-reveal="zoom-in" data-delay="75" data-gallery-category="packaging">
+                <img src="https://images.unsplash.com/photo-1518569656558-1f25e69d93d7?auto=format&fit=crop&w=900&q=85" alt="Fresh eggs packed in protective cartons" />
+                <span class="gallery-zoom-badge" aria-hidden="true">+</span>
+                <span class="gallery-caption">Maity Egg Protective Cartons</span>
+            </button>
+            <button type="button" class="gallery-item" data-reveal="zoom-in" data-delay="150" data-gallery-category="agro">
+                <img src="https://images.unsplash.com/photo-1524024973431-2ad916746881?auto=format&fit=crop&w=900&q=85" alt="Allied goatery farming" />
+                <span class="gallery-zoom-badge" aria-hidden="true">+</span>
+                <span class="gallery-caption">Goatery &amp; Allied Livestock Care</span>
+            </button>
+        </div>
+
+        <div class="gallery-cta" data-reveal="fade-up" data-delay="120">
+            <a class="btn btn-primary" asp-controller="Home" asp-action="Infrastructure">Explore Our Infrastructure &rarr;</a>
+        </div>
+    </div>
+
+    <!-- 6. Our Brands & Trusted Retail Partners -->
+    <div class="brands-strip-section">
+        <div class="brands-strip-inner">
+            <div class="centered-head" data-reveal="fade-up">
+                <h2 class="section-title">Our Brands &amp; Retail Reach</h2>
+            </div>
+
+            <div class="brand-showcase-grid">
+                <a class="brand-banner-card" data-reveal="fade-left" asp-controller="Brands" asp-action="MaityEgg">
+                    <div class="brand-banner-imgwrap">
+                        <img src="https://images.unsplash.com/photo-1518569656558-1f25e69d93d7?auto=format&fit=crop&w=900&q=85" alt="Maity Egg carton" />
+                    </div>
+                    <div class="brand-banner-copy">
+                        <small>Consumer Egg Brand</small>
+                        <h3>Maity Egg</h3>
+                        <p>Explore Vita Plus, Vita Rich Plus, quail eggs, and brown eggs tailored for household nutrition.</p>
+                        <span class="range-link">Explore Brand &rarr;</span>
+                    </div>
+                </a>
+
+                <a class="brand-banner-card" data-reveal="fade-right" data-delay="100" asp-controller="Brands" asp-action="Subriddhi">
+                    <div class="brand-banner-imgwrap">
+                        <img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=900&q=85" alt="Subriddhi bio-fertilizer crops" />
+                    </div>
+                    <div class="brand-banner-copy">
+                        <small>Bio-Fertilizer Brand</small>
+                        <h3>Subriddhi</h3>
+                        <p>An agricultural bio-fertilizer initiative supporting soil vitality and responsible crop productivity.</p>
+                        <span class="range-link">Explore Brand &rarr;</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="partner-carousel-wrap" data-reveal="fade-up" data-delay="120">
+                <p class="partner-logos-title">Trusted Retail &amp; Group Brands</p>
+                <div class="logo-carousel" data-logo-carousel>
+                    <button type="button" class="logo-carousel-arrow prev" data-logo-prev aria-label="Previous brands">&#8249;</button>
+
+                    <div class="logo-carousel-viewport">
+                        <div class="logo-carousel-track" data-logo-track>
+                            <a class="logo-slide-card" asp-controller="Brands" asp-action="MaityEgg">
+                                <img class="logo-slide-emblem" src="~/images/logo-icon.png" alt="Maity Egg" />
+                                <span class="logo-slide-name">Maity Egg</span>
+                                <span class="logo-slide-tag">Consumer Eggs</span>
+                            </a>
+                            <div class="logo-slide-card">
+                                <img class="logo-slide-partner" src="~/images/customer-reliance.png" alt="Reliance Retail" />
+                                <span class="logo-slide-name">Reliance</span>
+                                <span class="logo-slide-tag">Retail Partner</span>
+                            </div>
+                            <div class="logo-slide-card">
+                                <img class="logo-slide-partner" src="~/images/customer-spencer.png" alt="Spencer's" />
+                                <span class="logo-slide-name">Spencer's</span>
+                                <span class="logo-slide-tag">Retail Partner</span>
+                            </div>
+                            <a class="logo-slide-card" asp-controller="Brands" asp-action="Subriddhi">
+                                <span class="logo-slide-badge" aria-hidden="true">S</span>
+                                <span class="logo-slide-name">Subriddhi</span>
+                                <span class="logo-slide-tag">Bio-Fertilizer</span>
+                            </a>
+                            <div class="logo-slide-card">
+                                <img class="logo-slide-partner" src="~/images/customer-more-grand.png" alt="More Retail" />
+                                <span class="logo-slide-name">More Retail</span>
+                                <span class="logo-slide-tag">Retail Partner</span>
+                            </div>
+                            <div class="logo-slide-card">
+                                <img class="logo-slide-partner" src="~/images/customer-spinach.png" alt="Spinach" />
+                                <span class="logo-slide-name">Spinach</span>
+                                <span class="logo-slide-tag">Retail Partner</span>
+                            </div>
+                            <a class="logo-slide-card" asp-controller="Company" asp-action="MaityFeed">
+                                <img class="logo-slide-emblem" src="~/images/logo-icon.png" alt="Maity Feed O Food" />
+                                <span class="logo-slide-name">Maity Feed</span>
+                                <span class="logo-slide-tag">Animal Nutrition</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <button type="button" class="logo-carousel-arrow next" data-logo-next aria-label="Next brands">&#8250;</button>
+                </div>
+                <div class="logo-carousel-dots" data-logo-dots aria-label="Brand carousel pagination"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. Our Group Companies (3-Column Elevated Cards) -->
+    <div class="companies-section">
+        <div class="centered-head" data-reveal="fade-up">
+            <h2 class="section-title">Our Group Companies</h2>
+        </div>
+
+        <div class="company-cards-grid">
+            <a class="company-card" data-reveal="fade-up" data-delay="0" asp-controller="Company" asp-action="MaityPoultries">
+                <div class="company-card-imgwrap">
+                    <img src="~/images/slide-1.jpg" alt="Maity Poultries Pvt. Ltd." />
+                </div>
+                <div class="company-card-body">
+                    <small>Poultry &amp; Egg Production</small>
+                    <h3>Maity Poultries Pvt. Ltd.</h3>
+                    <p>Focused on poultry farming and egg production with disciplined operational practices and consistent quality.</p>
+                    <span class="company-card-foot">Read More &rarr;</span>
+                </div>
+            </a>
+
+            <a class="company-card" data-reveal="fade-up" data-delay="100" asp-controller="Company" asp-action="Sakrail">
+                <div class="company-card-imgwrap">
+                    <img src="~/images/eggs-quality.jpg" alt="Sakrail Agro Poultries Pvt. Ltd." />
+                </div>
+                <div class="company-card-body">
+                    <small>Agro &amp; Poultry Operations</small>
+                    <h3>Sakrail Agro Poultries Pvt. Ltd.</h3>
+                    <p>Supporting the group's integrated poultry and agricultural ecosystem across production and supply.</p>
+                    <span class="company-card-foot">Read More &rarr;</span>
+                </div>
+            </a>
+
+            <a class="company-card" data-reveal="fade-up" data-delay="200" asp-controller="Company" asp-action="MaityFeed">
+                <div class="company-card-imgwrap">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85" alt="Maity Feed O Food" />
+                </div>
+                <div class="company-card-body">
+                    <small>Animal Nutrition &amp; Food</small>
+                    <h3>Maity Feed O Food</h3>
+                    <p>Strengthening the animal nutrition and food value chain with stage-specific feed capabilities.</p>
+                    <span class="company-card-foot">Read More &rarr;</span>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox-modal" id="galleryLightbox" aria-hidden="true" role="dialog" aria-label="Image preview">
+        <div class="lightbox-box">
+            <img id="lightboxImg" src="" alt="" />
+            <div class="lightbox-bar">
+                <p id="lightboxCaption"></p>
+                <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close preview">&times;</button>
+            </div>
+        </div>
+    </div>
+</section>

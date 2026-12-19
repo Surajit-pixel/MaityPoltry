@@ -1,0 +1,135 @@
+﻿@{
+    var activePage = ViewData["ActivePage"] as string ?? "";
+    var pageTitle = ViewData["Title"] as string;
+    var fullTitle = string.IsNullOrWhiteSpace(pageTitle)
+        ? "Maity Group of Companies | Growing Together"
+        : $"{pageTitle} | Maity Group of Companies";
+    var description = ViewData["Description"] as string
+        ?? "Maity Group of Companies — poultry, nutrition, packaging and sustainable agriculture.";
+    var aboutActive = activePage is "about-glance" or "purpose" or "leadership";
+    var companyActive = activePage is "maity-poultries" or "sakrail" or "maity-feed";
+    var productActive = activePage is "egg" or "biofertilizer" or "packaging" or "animal-feed" or "gotary";
+    var brandActive = activePage is "maity-egg-brand" or "subriddhi";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="@description" />
+    <title>@fullTitle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@700;800&display=swap" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="header">
+        <div class="navwrap">
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <span class="brand-logo-wrap">
+                    <img class="brand-emblem" src="~/images/mg-emblem.png" alt="Maity Group of Companies" />
+                    <span class="brand-since">Since 1995</span>
+                </span>
+                <span class="brand-divider" aria-hidden="true"></span>
+                <span class="brand-text">
+                    <strong>MAITY</strong>
+                    <small>GROUP OF COMPANIES</small>
+                </span>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">&#9776;</button>
+            <nav class="nav" id="mainNav">
+                <a class="@(activePage == "home" ? "current" : "")" asp-controller="Home" asp-action="Index">Home</a>
+
+                <div class="navgroup">
+                    <button type="button" class="dropbtn @(aboutActive ? "current" : "")" data-toggle="aboutDrop">About Us &#9662;</button>
+                    <div class="dropdown" id="aboutDrop">
+                        <a class="@(activePage == "about-glance" ? "current" : "")" asp-controller="About" asp-action="Glance">Our Group at a Glance</a>
+                        <a class="@(activePage == "purpose" ? "current" : "")" asp-controller="About" asp-action="Purpose">Purpose</a>
+                        <a class="@(activePage == "leadership" ? "current" : "")" asp-controller="About" asp-action="Leadership">Leadership</a>
+                    </div>
+                </div>
+
+                <div class="navgroup">
+                    <button type="button" class="dropbtn @(companyActive ? "current" : "")" data-toggle="companyDrop">Our Company &#9662;</button>
+                    <div class="dropdown" id="companyDrop">
+                        <a class="@(activePage == "maity-poultries" ? "current" : "")" asp-controller="Company" asp-action="MaityPoultries">Maity Poultries Pvt. Ltd.</a>
+                        <a class="@(activePage == "sakrail" ? "current" : "")" asp-controller="Company" asp-action="Sakrail">Sakrail Agro Poultries Pvt. Ltd.</a>
+                        <a class="@(activePage == "maity-feed" ? "current" : "")" asp-controller="Company" asp-action="MaityFeed">Maity Feed O Food</a>
+                    </div>
+                </div>
+
+                <div class="navgroup">
+                    <button type="button" class="dropbtn @(productActive ? "current" : "")" data-toggle="productDrop">Products &#9662;</button>
+                    <div class="dropdown" id="productDrop">
+                        <a class="@(activePage == "egg" ? "current" : "")" asp-controller="Products" asp-action="Egg">Egg</a>
+                        <a class="@(activePage == "biofertilizer" ? "current" : "")" asp-controller="Products" asp-action="BioFertilizer">Bio Fertilizer</a>
+                        <a class="@(activePage == "packaging" ? "current" : "")" asp-controller="Products" asp-action="Packaging">Packaging</a>
+                        <a class="@(activePage == "animal-feed" ? "current" : "")" asp-controller="Products" asp-action="AnimalFeed">Animal Feed</a>
+                        <a class="@(activePage == "gotary" ? "current" : "")" asp-controller="Products" asp-action="Goatery">Goatery</a>
+                    </div>
+                </div>
+
+                <div class="navgroup">
+                    <button type="button" class="dropbtn @(brandActive ? "current" : "")" data-toggle="brandDrop">Brands &#9662;</button>
+                    <div class="dropdown" id="brandDrop">
+                        <a class="@(activePage == "maity-egg-brand" ? "current" : "")" asp-controller="Brands" asp-action="MaityEgg">Maity Egg</a>
+                        <a class="@(activePage == "subriddhi" ? "current" : "")" asp-controller="Brands" asp-action="Subriddhi">Subriddhi</a>
+                    </div>
+                </div>
+
+                <a class="@(activePage == "infrastructure" ? "current" : "")" asp-controller="Home" asp-action="Infrastructure">Infrastructure</a>
+                <a class="mobile-contact-link @(activePage == "contact" ? "current" : "")" asp-controller="Home" asp-action="Contact">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <a class="sticky-contact-tab" asp-controller="Home" asp-action="Contact" aria-label="Contact Maity Group of Companies">CONTACT</a>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <div class="foot-grid">
+            <div class="foot-col">
+                <img class="foot-logo" src="~/images/mg-emblem.png" alt="Maity Group of Companies emblem" />
+                <h4>Maity Group of Companies</h4>
+                <p>Growing with purpose. Producing with care. An integrated approach to poultry, animal nutrition, packaging, and sustainable agriculture.</p>
+            </div>
+            <div class="foot-col">
+                <h4>Operations &amp; Office</h4>
+                <p class="foot-meta"><span class="foot-icon">&#9679;</span> Medinipur, West Bengal, India</p>
+                <p class="foot-meta"><span class="foot-icon">&#9742;</span> Add official contact phone</p>
+                <p class="foot-meta"><span class="foot-icon">&#9993;</span> Add official contact email</p>
+            </div>
+            <div class="foot-col">
+                <h4>Our Companies</h4>
+                <ul class="foot-links">
+                    <li><a asp-controller="Company" asp-action="MaityPoultries">Maity Poultries Pvt. Ltd.</a></li>
+                    <li><a asp-controller="Company" asp-action="Sakrail">Sakrail Agro Poultries Pvt. Ltd.</a></li>
+                    <li><a asp-controller="Company" asp-action="MaityFeed">Maity Feed O Food</a></li>
+                    <li><a asp-controller="Home" asp-action="Infrastructure">Infrastructure</a></li>
+                </ul>
+            </div>
+            <div class="foot-col">
+                <h4>Quick Links</h4>
+                <ul class="foot-links">
+                    <li><a asp-controller="About" asp-action="Glance">Our Group at a Glance</a></li>
+                    <li><a asp-controller="Products" asp-action="Egg">Egg Products</a></li>
+                    <li><a asp-controller="Products" asp-action="AnimalFeed">Animal Feed</a></li>
+                    <li><a asp-controller="Brands" asp-action="MaityEgg">Maity Egg</a></li>
+                    <li><a asp-controller="Home" asp-action="Contact">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <span>&copy; @DateTime.Now.Year Maity Group of Companies. All rights reserved.</span>
+            <span>Growing Together</span>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

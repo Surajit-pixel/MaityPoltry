@@ -1,0 +1,47 @@
+@model MaityPoltry.Models.ContactFormModel
+@{
+    ViewData["Title"] = "Contact Us";
+    ViewData["ActivePage"] = "contact";
+}
+
+<section class="page" id="contact">
+    <div class="pagehead">
+        <div>
+            <span class="kicker">Contact us</span>
+            <h2>Let's connect.</h2>
+            <p>For business enquiries, partnerships, product information or general questions, get in touch with the Maity Poultries Pvt. Ltd. team.</p>
+        </div>
+    </div>
+    <div class="section">
+        <div class="contact-grid">
+            <div class="contact-box">
+                <h3>Maity Poultries Pvt. Ltd.</h3>
+                <p>We welcome conversations with customers, distributors, suppliers and business partners.</p>
+                <p><strong>Address</strong><br />Medinipur, West Bengal, India</p>
+                <p><strong>Email / Phone</strong><br />Add official contact details here</p>
+            </div>
+            <form class="formbox" asp-controller="Home" asp-action="Contact" method="post" novalidate>
+                @Html.AntiForgeryToken()
+                <h3>Send an enquiry</h3>
+                @if (TempData["EnquirySubmitted"] is string confirmation)
+                {
+                    <div class="form-success" role="status">@confirmation</div>
+                }
+                <label asp-for="Name">Name</label>
+                <input asp-for="Name" placeholder="Your name" />
+                <span asp-validation-for="Name"></span>
+
+                <label asp-for="Email">Email</label>
+                <input asp-for="Email" type="email" placeholder="Your email address" />
+                <span asp-validation-for="Email"></span>
+
+                <label asp-for="Message">Message</label>
+                <textarea asp-for="Message" placeholder="How can we help?"></textarea>
+                <span asp-validation-for="Message"></span>
+
+                <button class="btn btn-primary" type="submit">Send enquiry &rarr;</button>
+                <p class="notice">Enquiries are validated and logged by the application. Connect an SMTP or email provider before production launch.</p>
+            </form>
+        </div>
+    </div>
+</section>
